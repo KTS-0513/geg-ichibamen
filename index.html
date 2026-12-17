@@ -110,7 +110,7 @@ ol.do small{display:block;color:var(--muted);font-size:14px;margin-top:4px}
 .ask{margin:18px 0 0;padding:18px 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);font-size:clamp(17px,2.2vw,20px);font-weight:700;color:var(--ink);line-height:1.6}
 .ask b{display:block;font-family:var(--lab);font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--c);margin-bottom:6px}
 .more{margin-top:22px;padding:16px 0;border-top:1px solid var(--ink);font-size:15px}
-.more::before{content:"ONE MORE STEP";display:block;font-family:var(--lab);font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--c);margin-bottom:4px}
+.more::before{content:"時間があれば";display:block;font-family:var(--lab);font-weight:800;font-size:12px;letter-spacing:.16em;color:var(--c);margin-bottom:4px}
 .refs{padding-left:0;list-style:none;font-size:14px;margin:0}.refs li{padding:8px 0;border-bottom:1px solid var(--line)}
 footer{margin-top:72px;padding-left:14px;padding-top:16px;border-top:3px solid var(--ink);font-size:13px;color:var(--muted)}footer p{margin-top:6px}
 .nb{display:inline-block}
@@ -209,7 +209,7 @@ section>*{grid-column:2}section>.head{grid-column:1/-1}.head>*,.head h2,.head .t
 <div class="head"><span class="no">01</span><h2>選ぶ</h2><span class="time">2分</span></div>
 
 <div class="q">
-<p class="label">よりどころ</p>
+<p class="label">よりどころ <small>どちらの学習指導要領をもとに組むか。迷ったら「現行で組む」</small></p>
 <div class="chips" data-key="basis" role="group" aria-label="よりどころ"></div>
 </div>
 
@@ -237,7 +237,7 @@ section>*{grid-column:2}section>.head{grid-column:1/-1}.head>*,.head h2,.head .t
 <ol class="do">
 <li>下の頼み方を<b>コピー</b>して、 Gemini に貼って送ります。<small>01 で選んだものが、もう入っています。</small></li>
 <li>出てきた「生徒が使うプロンプト」を読み、気になるところを<b>一言で返して</b>直します。<small>例：「もっと短く」「答えを言わないように」「中1の言葉で」</small></li>
-<li>できたプロンプトを、下の欄に貼ります。<small>04 でコピーして、フォームに貼ります。間に合わなければ空のままで大丈夫です。</small></li>
+<li>できたプロンプトを、下の欄に貼ります。<small>Gemini の答えの、<b>枠で囲まれた「生徒用プロンプト」だけ</b>を貼ります。04 で、フォームにもそのまま入ります。間に合わなければ空のままで大丈夫です。</small></li>
 </ol>
 <p class="missing" id="missing" role="status" aria-live="polite"></p>
 <div class="prompt"><div class="prompt-head" data-tag="PROMPT">Gemini に貼る頼み方<button type="button" data-copy="p-build">コピー</button></div>
@@ -246,12 +246,12 @@ section>*{grid-column:2}section>.head{grid-column:1/-1}.head>*,.head h2,.head .t
 <div class="actions"><a class="btn blue" href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini を開く（新しいタブ）</a></div>
 <div class="q" style="margin-top:24px"><p class="label">できた「生徒が使うプロンプト」<small>貼り付け</small></p>
 <textarea id="student-prompt" rows="6" placeholder="Gemini が出したプロンプトを、ここに貼ります"></textarea></div>
-<p class="more">同じ場面を、 <b>AIAS の別のレベル</b>でもつくってみます。01 でレベルだけ変えると、頼み方が作り直されます。</p>
+<p class="more">同じ場面を、 <b>AIAS の別のレベル</b>でもつくってみます。<b>やらなくても大丈夫です。</b>01 でレベルだけ変えると、頼み方が作り直されます。</p>
 </section>
 
 <section id="s3">
 <div class="head"><span class="no">03</span><h2>立ち止まる1行</h2><span class="time">2分</span></div>
-<p>じっくり考えるポイント（SLOW AI）を1つ。 AI を使う<b>前か後に</b>、生徒が自分で考える場面です。</p>
+<p>じっくり考えるポイントを1つ。 AI を使う<b>前か後に</b>、生徒が自分で考える場面です。<br><small class="note">Gemini の答えに出てきたポイントを使っても、下の例から選んでもかまいません。</small></p>
 <div class="q" style="margin-top:16px"><div class="chips" data-key="slow" role="group" aria-label="じっくり考えるポイントの例"></div></div>
 <div class="q"><p class="label">自分の言葉で <small>例を選ぶと入ります。書き換えて OK</small></p>
 <input type="text" id="slow-text" placeholder="例：AI の出力を見る前に、自分の予想を書く" autocomplete="off"></div>
@@ -260,9 +260,8 @@ section>*{grid-column:2}section>.head{grid-column:1/-1}.head>*,.head h2,.head .t
 <section id="s4">
 <div class="head"><span class="no">04</span><h2>送る</h2><span class="time">2分</span></div>
 <ol class="do">
-<li>「生徒が使うプロンプト」を<b>コピー</b>します。<small>02 で貼ったものです。まだなら、飛ばして大丈夫です。</small></li>
-<li>緑のボタンで<b>フォームを開きます</b>。<small>選んだもの・書いたものは、もう入っています。</small></li>
-<li>最後の欄にプロンプトを貼って、<b>送信</b>を押します。<small>「みんなの1場面」の一覧に並びます。お名前は聞きません。</small></li>
+<li>緑のボタンで<b>フォームを開きます</b>。<small>選んだもの・書いたもの・02 で貼ったプロンプトが、もう入っています。</small></li>
+<li>中身を見て、<b>送信</b>を押します。<small>「みんなの1場面」の一覧に並びます。お名前は聞きません。</small></li>
 </ol>
 <div class="prompt"><div class="prompt-head" data-tag="PROMPT">生徒が使うプロンプト<button type="button" data-copy="p-sp">コピー</button></div>
 <pre id="p-sp"></pre></div>
@@ -316,7 +315,7 @@ section>*{grid-column:2}section>.head{grid-column:1/-1}.head>*,.head h2,.head .t
 <li>メタ学習・メタ認知の原点<br>Maudsley, D. B. (1979). <i>A Theory of Meta-Learning and Principles of Facilitation: An Organismic Perspective</i> (Doctoral dissertation). University of Toronto.<br>※ 「メタ学習」の語の出どころ。学ぶ人が、身につけた知覚・探究・学習・成長の習慣に気づき、それをしだいに自分で制御できるようになる過程（OECD の資料がこの定義を引いている）<br>Flavell, J. H. (1979). Metacognition and cognitive monitoring: A new area of cognitive-developmental inquiry. <i>American Psychologist</i>, 34(10), 906–911.<br>※ 「メタ認知」（認知についての知識と認知）の原点の論文<br>OECD. Meta-learning（OECD Learning Compass 2030 の構成概念の資料） <a href="https://www.oecd.org/content/dam/oecd/en/topics/policy-issues/future-of-education-and-skills/learning-compass-constructs/Meta-learning.pdf" target="_blank" rel="noopener">oecd.org</a>（2026年12月13日閲覧）</li>
 <li>Perkins, M., Roe, J., &amp; Furze, L. (2024). The AI Assessment Scale Revisited. arXiv:2412.09029.／AIAS 公式サイト <a href="https://aiassessmentscale.com/" target="_blank" rel="noopener">aiassessmentscale.com</a>（AIAS 2.1）。※ レベルの名前と説明は、公式サイトの英文を訳して短くしたもの</li>
 <li>Bastani, H., Bastani, O., Sungu, A., Ge, H., Kabakcı, Ö., &amp; Mariman, R. (2025). Generative AI without guardrails can harm learning: Evidence from high school mathematics. <i>PNAS</i>, 122(26), e2422633122.<br>※ 頼み方の「AI が答えや完成品を出さない形にする」のよりどころ。答えを渡す AI は、練習中は伸びても、AI を外したテストでは下がった</li>
-<li>スクールエージェント株式会社「Slow AI」。【EDIX2026レポート】無限に進化するAIとの進み方「Fast AI＆Slow AI」とオリジナルAI活用ツールで教育をアップデート！（2026） <a href="https://www.schoolagent.co.jp/post/edix2026-schoolagent-202605" target="_blank" rel="noopener">schoolagent.co.jp</a><br>※ 03 の SLOW AI。スクールエージェントが提唱する、問いを重視し、生徒の探究と思考を深める AI の使い方</li>
+<li>スクールエージェント株式会社「Slow AI」。【EDIX2026レポート】無限に進化するAIとの進み方「Fast AI＆Slow AI」とオリジナルAI活用ツールで教育をアップデート！（2026） <a href="https://www.schoolagent.co.jp/post/edix2026-schoolagent-202605" target="_blank" rel="noopener">schoolagent.co.jp</a><br>※ 03「立ち止まる1行（じっくり考えるポイント）」の考え方のもと。スクールエージェントが提唱する、問いを重視し、生徒の探究と思考を深める AI の使い方</li>
 <li>OECD (2026, January 19). <i>OECD Digital Education Outlook 2026</i>. OECD Publishing. <a href="https://www.oecd.org/en/publications/oecd-digital-education-outlook-2026_062a7394-en.html" target="_blank" rel="noopener">oecd.org</a><br>※ 講座で紹介した2つの研究（答えを渡す AI は AI を外すと下がった／教師がプロンプトを示しペアで使うと学びが伸びた）の紹介元</li>
 <li>船橋市立飯山満中学校（2026）. 公開研究会 研究概要・授業デザイン確認シート. 2026年12月.</li>
 </ul>
@@ -338,8 +337,8 @@ const FORM = {
 
 // ── 選ぶ材料 ──
 const BASIS = [
-  {id:'now', name:'現行で組む', text:'現行の学習指導要領'},
-  {id:'next', name:'次期を見据える', text:'次期学習指導要領の審議まとめ（中央教育審議会 教育課程部会、2026年10月5日）を見据える'}
+  {id:'now', name:'現行で組む', desc:'いまの学習指導要領。明日の授業ならこちら', text:'現行の学習指導要領'},
+  {id:'next', name:'次期を見据える', desc:'2026年10月の審議まとめ（次の学習指導要領の方向）も入れる', text:'次期学習指導要領の審議まとめ（中央教育審議会 教育課程部会、2026年10月5日）を見据える'}
 ];
 // 育みたい資質・能力（5つ）。次期学習指導要領（審議まとめ）の言葉と対応させ、CCR の4C＋メタ学習・飯山満中の10項目と重なる所をまとめたもの（参考の欄）。
 // 名前・説明・使い方の例・問いは、ここを書き換えれば画面と頼み方の両方に効く
@@ -353,8 +352,8 @@ const ABILITIES = [
 ];
 const AIAS = [
   {id:'1', name:'1 AI なし', desc:'この場面では AI を使わない', rule:'生徒は AI を使わない。'},
-  {id:'2', name:'2 計画', desc:'テーマ探し・構成・アイデア出しに AI を使ってよい', rule:'AI は計画やアイデアの手伝いまで。決めるのも、書き上げるのも生徒。'},
-  {id:'3', name:'3 協働', desc:'案出し・下書き・助言・推敲に AI を使ってよい', rule:'生徒が先に考えたものに、AI が問い返したり直す点を示したりする。AI の出力を確かめ、直し、取り入れるのは生徒。'},
+  {id:'2', name:'2 計画', desc:'取りかかる前に使う。テーマ探し・アイデア出し・構成', rule:'AI は取りかかる前の計画やアイデアの手伝いまで。決めるのも、書き上げるのも生徒。'},
+  {id:'3', name:'3 協働', desc:'取り組む途中で使う。下書きへの助言・推敲。AI の案は生徒が確かめて直す', rule:'生徒が先に考えたものに、AI が問い返したり直す点を示したりする。AI の出力を確かめ、直し、取り入れるのは生徒。'},
   {id:'4', name:'4 AI 前提', desc:'AI が関わるのが前提の課題', rule:'AI に何をさせるかを生徒が決め、出てきたものを観点を決めて評価し、選ぶ・直す。'},
   {id:'5', name:'5 探究', desc:'AI を創造的に使い、新しい見方や解決を生み出す', rule:'進め方を生徒と先生で一緒に設計する。使い方と考えた過程を生徒が説明できるようにする。'}
 ];
@@ -395,7 +394,7 @@ function pick(key, value){
 }
 
 // 部品を並べる
-BASIS.forEach(function(x){ document.querySelector('[data-key="basis"]').appendChild(chip('basis', x.id, x.name)); });
+BASIS.forEach(function(x){ document.querySelector('[data-key="basis"]').appendChild(chip('basis', x.id, x.name, x.desc)); });
 (function(){
   const box = document.createElement('div'); box.className = 'chips'; box.setAttribute('role','group'); box.setAttribute('aria-label','育みたい資質・能力');
   ABILITIES.forEach(function(x){ box.appendChild(chip('ability', x.name, x.name, x.desc)); });
@@ -433,7 +432,7 @@ function buildPrompt(){
       'この場面では、生徒は AI を使いません。',
       '',
       '【出してほしいもの】',
-      '1. AI を使わずに、この資質・能力を深める問いを3つ（中学生が読める言葉で）',
+      '1. AI を使わずに、この資質・能力を深める問いを3つ（' + (subject ? subject + 'の' : '') + '生徒が読める言葉で）',
       '2. なぜこの場面では AI を使わないのかを、生徒に伝える一言',
       '3. 教師が AI を使うなら、授業の準備のどこで使えるか（1行）'
     ]).join(NL);
@@ -482,8 +481,15 @@ function formHref(){
   add('basis', b ? b.name : '');
   add('aias', a ? a.name : '');
   add('slow', $('slow-text').value.trim());
-  const href = FORM.url + '?usp=pp_url' + (q.length ? '&' + q.join('&') : '');
-  return href.length > 7000 ? FORM.url : href;   // 長すぎると開けないことがあるので、空のフォームにする
+  const base = FORM.url + '?usp=pp_url' + (q.length ? '&' + q.join('&') : '');
+  // 2026-12-17 本物のフォームで確かめた：URL が 8,049字までは開け、8,229字で開けない（400）。7,000字を線にする
+  const sp = $('student-prompt').value.trim();
+  formHref.promptIn = false;
+  if (sp && FORM.entries.prompt){
+    const withP = base + '&entry.' + FORM.entries.prompt + '=' + encodeURIComponent(sp);
+    if (withP.length <= 7000){ formHref.promptIn = true; return withP; }
+  }
+  return base.length > 7000 ? FORM.url : base;
 }
 function render(){
   $('p-build').textContent = buildPrompt();
@@ -491,7 +497,11 @@ function render(){
   const sp = $('student-prompt').value.trim();
   $('p-sp').textContent = sp || '（まだ。このまま送って大丈夫です）';
   document.querySelector('[data-copy="p-sp"]').disabled = !sp;
-  if (FORM.url) $('form-link').href = formHref();
+  if (FORM.url){
+    $('form-link').href = formHref();
+    $('form-note').textContent = (sp && !formHref.promptIn)
+      ? 'プロンプトが長いので、フォームには入りません。上の「コピー」を押して、フォームの最後の欄に貼ってください。' : '';
+  }
   const ab = abilityOf(state.ability);
   $('ability-hint').textContent = ab && ab.ask
     ? (state.aias === '1' ? '' : '使い方の例：' + ab.ai + '。　') + '立ち止まる問い：' + ab.ask : '';
