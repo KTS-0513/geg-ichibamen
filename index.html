@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@800&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
-<link href="style.css?v=12e4ba77" rel="stylesheet">
+<link href="style.css?v=97fff6a5" rel="stylesheet">
 </head>
 <body data-page="index">
 <div class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -28,15 +28,15 @@
 <nav aria-label="ページの一覧"><ol>
 <li><a href="index.html#flow"><span class="word">TIME</span>WS の流れ</a></li>
 <li><a href="index.html#aim"><span class="word">AIM</span>ねらいから選ぶ</a></li>
-<li><a href="index.html#ex"><span class="word">EXAMPLE</span>見本</a></li>
-<li><a href="step1.html"><span class="no">01</span>選ぶ</a></li>
-<li><a href="step2.html"><span class="no">02</span>Gemini でつくる</a></li>
-<li><a href="step3.html"><span class="no">03</span>立ち止まる1行</a></li>
-<li><a href="step4.html"><span class="no">04</span>送る</a></li>
+<li><a href="index.html#fig"><span class="word">FIGURE</span>今日の図</a></li>
+<li><a href="work.html#ex"><span class="word">EXAMPLE</span>見本</a></li>
+<li><a href="work.html#s1"><span class="no">01</span>選ぶ</a></li>
+<li><a href="work.html#s2"><span class="no">02</span>Gemini でつくる</a></li>
+<li><a href="work.html#s3"><span class="no">03</span>立ち止まる1行</a></li>
+<li><a href="work.html#s4"><span class="no">04</span>送る</a></li>
 <li><a href="hand.html"><span class="word">BY HAND</span>自分で書く</a></li>
-<li><a href="help.html"><span class="word">HELP</span>困ったとき</a></li>
-<li><a href="fig.html"><span class="word">FIGURE</span>今日の図</a></li>
-<li><a href="refs.html"><span class="word">REF</span>参考</a></li>
+<li><a href="help.html#help"><span class="word">HELP</span>困ったとき</a></li>
+<li><a href="help.html#refs"><span class="word">REF</span>参考</a></li>
 </ol></nav>
 </header>
 
@@ -62,17 +62,23 @@
 <li><b>子どもが担う所</b><small>考える・決める・確かめる</small></li>
 <li><b>AI に頼む所</b><small>ヒント・別の見方・下書き など</small></li>
 </ol>
-<p class="note">授業の場面ごとの頼み方の例は、<a href="fig.html">今日の図</a>の図3（AIAS とは）にあります。</p>
+<p class="note">授業の場面ごとの頼み方の例は、<a href="#fig">今日の図</a>の図3（AIAS とは）にあります。</p>
 </section>
 
-<section id="ex">
-<div class="head"><span class="word">EXAMPLE</span><h2>見本：中1技術「まねっこ図鑑」</h2></div>
-<p>アイデアを6マスにかく場面で、 AI は<b>作る物を言わず</b>、身の回りの物の見本と仕組みだけを返します。生徒は<b>自分で3マス書いてから</b>使います。</p>
-<div class="actions"><button type="button" id="load-example" class="sub">見本を入れて、01 へ進む</button></div>
-<p class="note">入れたあと、01 で選んだものを変えると、02 の頼み方も変わります。</p>
+<section id="fig">
+<div class="head"><span class="word">FIGURE</span><h2>今日の図（仮の版）</h2></div>
+<p>講座で使った図です。押すと大きく見られます。<b>まだ直している途中の版</b>なので、配布はしていません。</p>
+<div class="figs">
+<button type="button" data-fig="fig/fig1.png" data-title="図1　資質・能力と AIAS"><img class="nosave" src="fig/fig1.png" alt="図1　資質・能力と AIAS の関係" loading="lazy" draggable="false"><span>図1　資質・能力と AIAS</span></button>
+<button type="button" data-fig="fig/fig2.png" data-title="図2　5つの力の出どころ"><img class="nosave" src="fig/fig2.png" alt="図2　5つの力の出どころ" loading="lazy" draggable="false"><span>図2　5つの力の出どころ</span></button>
+<button type="button" data-fig="fig/fig3.png" data-title="図3　AIAS とは"><img class="nosave" src="fig/fig3.png" alt="図3　AIAS とは（授業ではこう使う）" loading="lazy" draggable="false"><span>図3　AIAS とは</span></button>
+</div>
+<p class="note">図1・図2 は2026年12月13日、図3 は12月17日の版。いただいたご意見をもとに、これからも直していきます。</p>
 </section>
 
-<div class="pager"><a class="next" href="step1.html"><span class="no">01</span>選ぶ →</a></div>
+<dialog id="viewer" aria-label="図を大きく見る"><div class="vh"><span id="viewer-title"></span><button type="button" id="viewer-close">閉じる</button></div><img class="nosave" id="viewer-img" alt="" draggable="false"></dialog>
+
+<div class="pager"><a class="next" href="work.html">1場面をつくる（見本〜04 送る） →</a></div>
 
 
 <footer>
@@ -80,6 +86,6 @@
 <p>入力した内容は、このタブの中だけに残ります（ページを移っても消えません。タブを閉じると消えます）。どこにも送りません。「フォームを開く」を押すと、その内容が Google フォームの欄に入ります。送信を押すまで、提出されません。</p>
 </footer>
 </div>
-<script src="app.js?v=4da9bc0b"></script>
+<script src="app.js?v=13fc1b1a"></script>
 </body>
 </html>

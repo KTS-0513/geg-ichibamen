@@ -55,9 +55,9 @@ section>.head{grid-column:1/-1;display:grid;grid-template-columns:calc(100%/6) 2
 .head .no{font-family:var(--disp);font-size:clamp(56px,8vw,96px);line-height:.85;color:var(--c)}
 .head .word{font-family:var(--lab);font-weight:800;font-size:13px;letter-spacing:.16em;color:var(--c);padding-bottom:6px}
 .head .time{grid-column:3;font-family:var(--jp);font-weight:700;font-size:13px;color:var(--muted);margin-top:4px}
-#ex,nav li:nth-child(3){--c:var(--ink)}#aim{--c:var(--red)}#fig{--c:var(--blue)}
-#s1,nav li:nth-child(4){--c:var(--blue)}#s2,nav li:nth-child(5){--c:var(--red)}#s3,nav li:nth-child(6){--c:var(--yellow-d)}#s4,nav li:nth-child(7){--c:var(--green)}
-#hand,nav li:nth-child(8){--c:var(--blue)}
+#ex,nav li:nth-child(4){--c:var(--ink)}#aim{--c:var(--red)}#fig{--c:var(--blue)}
+#s1,nav li:nth-child(5){--c:var(--blue)}#s2,nav li:nth-child(6){--c:var(--red)}#s3,nav li:nth-child(7){--c:var(--yellow-d)}#s4,nav li:nth-child(8){--c:var(--green)}
+#hand,nav li:nth-child(9){--c:var(--blue)}
 .note{font-size:14px;color:var(--muted);margin-top:12px}
 table{border-collapse:collapse;width:100%;font-size:15px;margin-top:6px;border-top:1px solid var(--ink)}
 th,td{border-bottom:1px solid var(--line);padding:12px 8px 12px 0;text-align:left;vertical-align:top}
@@ -153,3 +153,7 @@ section>*{grid-column:2}section>.head{grid-column:1/-1}.head>*,.head h2,.head .t
 .steps a{flex-direction:column;gap:2px;padding:8px 8px;font-size:12px}
 .pager{margin-left:0}.pager a{flex:1 1 auto;justify-content:center}}
 .steps+section,.mini+section{margin-top:32px}.navfoot+footer{margin-top:40px}
+/* 1場面をつくるページ：01〜04 の帯を上に止める（2026-12-19） */
+.steps{position:sticky;top:0;z-index:5;background:var(--paper)}
+body[data-page="work"] section{scroll-margin-top:72px}
+.prompt-head button{flex:none;white-space:nowrap}

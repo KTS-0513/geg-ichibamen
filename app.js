@@ -210,12 +210,16 @@ function render(){
   setText('missing', miss.length ? 'まだ入っていないもの：' + miss.join('・') + '（01 に戻って入れられます。このままコピーしても、Gemini が聞き返してくれます）' : '');
 }
 
-// 見本：入れて 01 のページへ
+// 見本：01 の欄に入れる
 if ($('load-example')) $('load-example').addEventListener('click', function(){
   state.basis = EXAMPLE.basis; state.ability = EXAMPLE.ability; state.aias = EXAMPLE.aias; state.slow = '';
   F.subject = EXAMPLE.subject; F.scene = EXAMPLE.scene; F['slow-text'] = EXAMPLE.slow; F['ability-other'] = '';
   save();
-  location.href = 'step1.html';
+  if (!$('s1')){ location.href = 'work.html#s1'; return; }
+  FIELDS.forEach(function(id){ if ($(id)) $(id).value = F[id] || ''; });
+  ['basis','ability','aias','slow'].forEach(mark);
+  render();
+  $('s1').scrollIntoView();
 });
 
 // 自分で書く道：〔　〕を埋める頼み方
