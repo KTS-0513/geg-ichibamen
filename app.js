@@ -6,7 +6,8 @@
 // 提出フォーム：form/フォームをつくる.gs を実行すると、実行ログにこの形で出る。url が空のあいだは「チャットのリンクから」と出す
 const FORM = {
   url: 'https://docs.google.com/forms/d/e/1FAIpQLSfFUy9edioRN8s3MYEWuO7dufkuVnNIwN6txeEgrmZyi-Welw/viewform',
-  entries: {subject:'1507189448', scene:'857261217', ability:'897436927', basis:'1581174905', aias:'1567528520', slow:'136330889', prompt:'1301206705'}
+  entries: {subject:'1507189448', scene:'857261217', ability:'897436927', basis:'1581174905', aias:'1567528520', slow:'136330889', prompt:'1301206705',
+    aim:'', role:''}   // aim・role は 2026-12-20 に足した設問（addAimRole で出た番号を入れる）
 };
 
 // ── 選ぶ材料 ──
@@ -36,7 +37,8 @@ const ROLES = [
   {id:'hint', name:'ヒント係', desc:'止まったときに、次の一歩だけ', rule:'AI は、生徒が止まったときに次の一歩のヒントを1つだけ出す。答えは言わない。'},
   {id:'view', name:'別の見方係', desc:'自分の案に、ちがう見方や弱点を', rule:'AI は、生徒の案にちがう見方や弱点を挙げる。直し方は書かず、どう直すかは生徒が決める。'},
   {id:'tidy', name:'整える係', desc:'自分の記録を表や順に整える。元と照らして使う', rule:'AI は、生徒が書いた記録やメモを表や順に整えるだけ。中身や数値は変えない。生徒が元と照らして確かめる。'},
-  {id:'talk', name:'練習相手', desc:'聞き手・相手役になって、やり取りする', rule:'AI は、聞き手や相手役になって質問する。生徒の代わりに答えない。'}
+  {id:'talk', name:'練習相手', desc:'聞き手・相手役になって、やり取りする', rule:'AI は、聞き手や相手役になって質問する。生徒の代わりに答えない。'},
+  {id:'other', name:'自分で書く', desc:'4つに合わないとき', rule:'AI は、ここに書いた役だけをする。答えや完成品は出さない。'}   // 2026-12-20 本人「自由記述の可能性も残して」
 ];
 // 生徒の様子（はじめから「ふつう・1人で・5分」を選んでおく）
 const READ = [
@@ -77,7 +79,7 @@ const NL = String.fromCharCode(10);
 
 // ── ページをまたいで残す ──
 const KEY = 'geg118-ichibamen';
-const FIELDS = ['subject','scene','aim-text','ability-other','student-prompt','slow-text'];
+const FIELDS = ['subject','scene','aim-text','ability-other','role-other','student-prompt','slow-text'];
 const KEYS = ['basis','ability','aias','slow','role','read','pair','mins'];
 let saved = {};
 try { saved = JSON.parse(sessionStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
@@ -106,6 +108,7 @@ function mark(key){
   });
   if (key === 'ability' && $('ability-other-box')) $('ability-other-box').hidden = state.ability !== '自分で書く';
   if (key === 'aias' && $('role-box')) $('role-box').hidden = state.aias === '1';   // AI なしのときは係を選ばない
+  if (key === 'role' && $('role-other-box')) $('role-other-box').hidden = state.role !== 'other';
 }
 function pick(key, value){
   state[key] = (state[key] === value && key === 'slow') ? '' : value;
@@ -145,11 +148,18 @@ function aiasOf(id){ return AIAS.find(function(x){ return x.id === id; }); }
 function basisOf(id){ return BASIS.find(function(x){ return x.id === id; }); }
 function of(list, id){ return list.find(function(x){ return x.id === id; }); }
 function v(text, blank){ return text ? text : blank; }
+// AI に頼む所。「自分で書く」なら書いた文を名前にする（空なら null）
+function roleOf(){
+  const r = of(ROLES, state.role); if (!r) return null;
+  if (r.id !== 'other') return r;
+  const t = val('role-other'); return t ? {id:'other', name:t, desc:'', rule:r.rule} : null;
+}
+function roleLabel(r){ return r ? r.name + (r.desc ? '（' + r.desc + '）' : '') : ''; }
 
 function buildPrompt(){
   const subject = val('subject'), scene = val('scene'), aim = val('aim-text');
   const ab = abilityText(), a = aiasOf(state.aias), b = basisOf(state.basis), slow = val('slow-text');
-  const role = of(ROLES, state.role), rd = of(READ, state.read) || READ[0], pr = of(PAIR, state.pair) || PAIR[0], mn = of(MINS, state.mins) || MINS[0];
+  const role = roleOf(), rd = of(READ, state.read) || READ[0], pr = of(PAIR, state.pair) || PAIR[0], mn = of(MINS, state.mins) || MINS[0];
   const lv1 = a && a.id === '1';
   const head = [
     'あなたは、授業づくりを手伝うアシスタントです。',
@@ -162,7 +172,7 @@ function buildPrompt(){
     '■ よりどころ：' + (b ? b.text : '〔未選択〕'),
     '■ AIAS のレベル：' + (a ? a.name + '（' + a.desc + '）' : '〔未選択〕')
   ];
-  if (!lv1) head.push('■ AI に頼む所：' + (role ? role.name + '（' + role.desc + '）' : '〔未選択。この場面に合うものを1つ仮に決める〕'));
+  if (!lv1) head.push('■ AI に頼む所：' + (role ? roleLabel(role) : '〔未選択。この場面に合うものを1つ仮に決める〕'));
   // AI なしのときは、使い方と時間は渡さない（12/20 の通し直しで、高1 の Gemini が「AI を使う時間は5分」に迷った）
   head.push(lv1 ? '■ 生徒の様子：読む力は「' + rd.name + '」' : '■ 生徒の様子：読む力は「' + rd.name + '」／' + pr.name + '／AI を使う時間は' + mn.name, '');
   const last = '質問はしないで、作ってください。足りない条件は仮に決めて進め、最後に「仮に決めたこと：…」と1行で書いてください。';
@@ -217,9 +227,11 @@ function buildCard(){
   return [
     '教科・学年：' + val('subject'),
     '場面：' + val('scene'),
+    'ねらい：' + val('aim-text'),
     '資質・能力：' + abilityText(),
     'よりどころ：' + (b ? b.name : ''),
     'AIAS：' + (a ? a.name : ''),
+    'AI に頼む所：' + (a && a.id === '1' ? '（AI なし）' : roleLabel(roleOf())),
     '立ち止まる1行：' + val('slow-text')
   ].join(NL);
 }
@@ -238,6 +250,12 @@ function formHref(){
   } else add('ability', state.ability);
   add('basis', b ? b.name : '');
   add('aias', a ? a.name : '');
+  add('aim', val('aim-text'));
+  if (a && a.id !== '1'){
+    const r = roleOf();
+    if (r && r.id === 'other'){ add('role', '__other_option__'); add('role', r.name, '.other_option_response'); }
+    else if (r) add('role', r.name);
+  }
   add('slow', val('slow-text'));
   const base = FORM.url + '?usp=pp_url' + (q.length ? '&' + q.join('&') : '');
   // 2026-12-17 本物のフォームで確かめた：URL が 8,049字までは開け、8,229字で開けない（400）。7,000字を線にする
@@ -269,14 +287,14 @@ function render(){
   if (!val('aim-text')) miss.push('何をさせたいか');
   if (!abilityText()) miss.push('資質・能力');
   if (!state.aias) miss.push('AIAS のレベル');
-  if (state.aias !== '1' && !state.role) miss.push('AI に頼む所');
+  if (state.aias !== '1' && !roleOf()) miss.push('AI に頼む所');
   setText('missing', miss.length ? 'まだ入っていないもの：' + miss.join('・') + '（01 に戻って入れられます。このままコピーしても、Gemini が仮に決めて進めます）' : '');
 }
 
 // 見本：01 の欄に入れる
 if ($('load-example')) $('load-example').addEventListener('click', function(){
   ['basis','ability','aias','role','read','pair','mins'].forEach(function(k){ state[k] = EXAMPLE[k]; }); state.slow = '';
-  F.subject = EXAMPLE.subject; F.scene = EXAMPLE.scene; F['aim-text'] = EXAMPLE.aim; F['slow-text'] = EXAMPLE.slow; F['ability-other'] = '';
+  F.subject = EXAMPLE.subject; F.scene = EXAMPLE.scene; F['aim-text'] = EXAMPLE.aim; F['slow-text'] = EXAMPLE.slow; F['ability-other'] = ''; F['role-other'] = '';
   save();
   if (!$('s1')){ location.href = 'work.html#s1'; return; }
   FIELDS.forEach(function(id){ if ($(id)) $(id).value = F[id] || ''; });
@@ -296,7 +314,7 @@ setText('p-hand', [
   '■ 育みたい資質・能力：〔1つ。発想する／吟味する／言葉にする／ともに決める／ふり返る〕',
   '■ よりどころ：〔現行の学習指導要領／次期を見据える〕',
   '■ AIAS のレベル：〔AIAS 2.1。1 AI なし／2 計画／3 協働／4 AI 前提／5 探究〕',
-  '■ AI に頼む所：〔1つ。ヒント係／別の見方係／整える係／練習相手〕',
+  '■ AI に頼む所：〔1つ。ヒント係／別の見方係／整える係／練習相手／自分で書く〕',
   '■ 生徒の様子：〔読む力（ふつう／短く・ひらがな多め）・1人かペアか・AI を使う時間〕',
   '',
   '【守ること】',
