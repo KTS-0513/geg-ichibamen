@@ -58,6 +58,7 @@ section>.head{grid-column:1/-1;display:grid;grid-template-columns:calc(100%/6) 2
 #ex,nav li:nth-child(4){--c:var(--ink)}#aim{--c:var(--red)}#fig{--c:var(--blue)}
 #s1,nav li:nth-child(5){--c:var(--blue)}#s2,nav li:nth-child(6){--c:var(--red)}#s3,nav li:nth-child(7){--c:var(--yellow-d)}#s4,nav li:nth-child(8){--c:var(--green)}
 #hand,nav li:nth-child(9){--c:var(--blue)}
+#k1{--c:var(--blue)}#k2{--c:var(--red)}#k3{--c:var(--green)}#k4{--c:var(--ink)} /* KIF 2027-01-08 の体験ページ */
 .note{font-size:14px;color:var(--muted);margin-top:12px}
 table{border-collapse:collapse;width:100%;font-size:15px;margin-top:6px;border-top:1px solid var(--ink)}
 th,td{border-bottom:1px solid var(--line);padding:12px 8px 12px 0;text-align:left;vertical-align:top}

@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@800&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
-<link href="style.css?v=97fff6a5" rel="stylesheet">
+<link href="style.css?v=588f5e8a" rel="stylesheet">
 </head>
 <body data-page="work">
 <div class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
@@ -34,7 +34,7 @@
 </section>
 
 <section id="s1">
-<div class="head"><span class="no">01</span><h2>選ぶ</h2><span class="time">2分</span></div>
+<div class="head"><span class="no">01</span><h2>選ぶ</h2><span class="time">3分</span></div>
 
 <div class="q">
 <p class="label">よりどころ <small>どちらの学習指導要領をもとに組むか。迷ったら「現行で組む」</small></p>
@@ -44,6 +44,11 @@
 <div class="q row2">
 <div><p class="label">教科・学年</p><input type="text" id="subject" placeholder="例：技術・中1" autocomplete="off"></div>
 <div><p class="label">どの授業の、どの場面か <small>1行で</small></p><input type="text" id="scene" placeholder="例：学校の困りごとを解決する物のアイデアを、6マスにかく場面" autocomplete="off"></div>
+</div>
+
+<div class="q">
+<p class="label">何をさせたいか <small>本時のねらいを1行で。空でも大丈夫です（Gemini が場面から仮に決めます）</small></p>
+<input type="text" id="aim-text" placeholder="例：身の回りの物の仕組みをまねして、困りごとを解決するアイデアを広げる" autocomplete="off">
 </div>
 
 <div class="q">
@@ -57,6 +62,18 @@
 <div class="q">
 <p class="label">AIAS のレベル <small>上ほど良い、ではありません。<a href="index.html#aim">ねらいで選びます</a></small></p>
 <div class="chips" data-key="aias" role="group" aria-label="AIAS のレベル"></div>
+</div>
+
+<div class="q" id="role-box">
+<p class="label">AI に頼む所 <small>1つ。AI の役はここだけで、ほかは生徒が担います（図3 のレベル3の4つ）</small></p>
+<div class="chips" data-key="role" role="group" aria-label="AI に頼む所"></div>
+</div>
+
+<div class="q">
+<p class="label">生徒の様子 <small>このままでよければ、触らなくて大丈夫です</small></p>
+<p class="group">読む力</p><div class="chips" data-key="read" role="group" aria-label="読む力"></div>
+<p class="group">使い方</p><div class="chips" data-key="pair" role="group" aria-label="1人かペアか"></div>
+<p class="group">AI を使う時間</p><div class="chips" data-key="mins" role="group" aria-label="AI を使う時間"></div>
 </div>
 </section>
 
@@ -123,6 +140,6 @@
 <p>入力した内容は、このタブの中だけに残ります（ページを移っても消えません。タブを閉じると消えます）。どこにも送りません。「フォームを開く」を押すと、その内容が Google フォームの欄に入ります。送信を押すまで、提出されません。</p>
 </footer>
 </div>
-<script src="app.js?v=13fc1b1a"></script>
+<script src="app.js?v=f0ad77b9"></script>
 </body>
 </html>
