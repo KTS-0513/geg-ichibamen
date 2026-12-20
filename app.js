@@ -7,7 +7,7 @@
 const FORM = {
   url: 'https://docs.google.com/forms/d/e/1FAIpQLSfFUy9edioRN8s3MYEWuO7dufkuVnNIwN6txeEgrmZyi-Welw/viewform',
   entries: {subject:'1507189448', scene:'857261217', ability:'897436927', basis:'1581174905', aias:'1567528520', slow:'136330889', prompt:'1301206705',
-    aim:'', role:''}   // aim・role は 2026-12-20 に足した設問（addAimRole で出た番号を入れる）
+    aim:'356779623', role:'41774001'}   // aim・role は 2026-12-20 に足した設問（addAimRole で出た番号）
 };
 
 // ── 選ぶ材料 ──
