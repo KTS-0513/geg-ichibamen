@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>KAMIKAWA ICT FES 2027.01.08｜AIは、どこで・どう使う？</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@800&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="style.css?v=53e0ff3c" rel="stylesheet">
+</head>
+<body data-page="kif">
+<div class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="wrap">
+<header class="mini">
+<p class="lb">KAMIKAWA ICT FES 基調講演 <span>2027.01.08 FRI</span></p>
+<p class="mini-title">AIは、どこで・どう使う？ ── やってみる</p>
+</header>
+
+<p class="rule"><strong>約束：実在の生徒・保護者・先生の名前、成績、校内の未公開情報は、 AI に入れません。</strong><br>今日の下書きと場面は、すべて架空です。自分の下書きで試すときも、名前は「Aさん」のように置き換えてください。</p>
+
+<section id="k1">
+<div class="head"><span class="no">01</span><h2>別の見方で、案を見直す</h2><span class="time">5分</span></div>
+<ol class="do">
+<li>下の頼み方を<b>コピー</b>して、 Gemini に貼って送ります。<small>架空の学級通信の下書きが、もう入っています。</small></li>
+<li>出てきた弱点を読み、<b>採るか・捨てるかを自分で決めます。</b><small>直し方は聞きません。直すのは自分です。</small></li>
+<li>早く終わったら「別案を1つ出して」と続けて聞きます。</li>
+</ol>
+<div class="prompt"><div class="prompt-head" data-tag="PROMPT">Gemini に貼る頼み方<button type="button" data-copy="p-kif1">コピー</button></div>
+<pre id="p-kif1">次の学級通信の下書きを、保護者が読む立場で見てください。
+分かりにくい所・伝わりにくい所を、弱点として3つ挙げてください。
+直し方や、書き直した文は書かないでください。
+
+【下書き】
+1年◯組 学級通信 第12号
+いよいよ冬休みが明けて3学期がスタートしました。3学期はまとめの学期であり、1年間の総まとめとして、また2年生へのステップとして大切な時期であるので、一人ひとりが目標を持って生活してほしいと考えています。来週から朝読書の時間を使って、各自の目標をワークシートに書いてもらう予定なので、ご家庭でもぜひ話題にしてください。また、提出物の期限が守れていない人が多いので気をつけてください。なお、1月末に予定されている行事についての詳細は後日お知らせします。</pre></div>
+<p class="status" role="status" aria-live="polite"></p>
+<div class="actions"><a class="btn blue" href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini を開く（新しいタブ）</a></div>
+</section>
+
+<section id="k2">
+<div class="head"><span class="no">02</span><h2>相手とやり取りし、練習する</h2><span class="time">5分</span></div>
+<ol class="do">
+<li>下の頼み方を<b>コピー</b>して、 Gemini に貼って送ります。<small>新しいチャットで始めると、01 の話と混ざりません。</small></li>
+<li>保護者役の質問に、<b>担任として答えます。</b><small>持ち物の中身は、ふだんの学校のつもりで大丈夫です。</small></li>
+<li>最後に返ってくる「分かりにくかった所」を見て、<b>言い方を変えてもう一度</b>答えてみます。</li>
+</ol>
+<div class="prompt"><div class="prompt-head" data-tag="PROMPT">Gemini に貼る頼み方<button type="button" data-copy="p-kif2">コピー</button></div>
+<pre id="p-kif2">あなたは、中学1年生の子どもをもつ保護者です。私は担任です。
+来週のスキー学習の持ち物について、保護者として気になることを質問してください。
+・質問は1つずつしてください。私が答えたら、次の質問をしてください。
+・質問は全部で3つです。
+・3つ終わったら、私の答えのうち、保護者として分かりにくかった所を1つだけ教えてください。
+では、1つ目の質問からお願いします。</pre></div>
+<p class="status" role="status" aria-live="polite"></p>
+<div class="actions"><a class="btn blue" href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini を開く（新しいタブ）</a></div>
+<p class="more">役を変えてもう一度：「保護者」を「祖父母」や「転入してきたばかりの保護者」に変えると、聞かれることが変わります。</p>
+</section>
+
+<section id="k3">
+<div class="head"><span class="no">03</span><h2>1つ、地図に置く</h2><span class="time">4分</span></div>
+<ol class="do">
+<li>自分の仕事を1つ決めます。<small>例：学級通信／テストづくり／面談の準備／授業の導入</small></li>
+<li>任せる地図の、どこに置くかを選びます。<small>①任せる ②一緒に（先に自分で） ③一緒に（裏を取る） ④任せない</small></li>
+<li>使う型を1つ選んで、フォームで送ります。</li>
+</ol>
+<p class="note">フォームは、スライドの二次元コードから開きます。［準備中］</p>
+</section>
+
+<section id="k4">
+<div class="head"><span class="word">NEXT</span><h2>授業編：その型を、生徒の学びへ</h2></div>
+<p>同じ5つの型を、授業の1場面に入れます。次のページで、選ぶだけで頼み方が組み上がります（12月24日の GEG Asahikawa 学習会で作った手順です）。<br>最後の「04 送る」は、今日の会のフォームです。送ったものは、会場の画面で一緒に見ます。</p>
+<div class="actions"><a class="btn" href="kif-work.html">1場面をつくる（見本〜04 送る）</a></div>
+</section>
+
+
+
+
+<footer>
+<p>講師：勝瀬 駿太（GEG Asahikawa）。作成 2026年12月20日。頼み方の下書き・場面はすべて架空です。</p>
+
+</footer>
+</div>
+<script src="app.js?v=84d0c99d"></script>
+</body>
+</html>

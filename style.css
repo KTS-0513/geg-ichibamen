@@ -156,5 +156,5 @@ section>*{grid-column:2}section>.head{grid-column:1/-1}.head>*,.head h2,.head .t
 .steps+section,.mini+section{margin-top:32px}.navfoot+footer{margin-top:40px}
 /* 1場面をつくるページ：01〜04 の帯を上に止める（2026-12-19） */
 .steps{position:sticky;top:0;z-index:5;background:var(--paper)}
-body[data-page="work"] section{scroll-margin-top:72px}
+body[data-page="work"] section,body[data-page="kif-work"] section{scroll-margin-top:72px}
 .prompt-head button{flex:none;white-space:nowrap}

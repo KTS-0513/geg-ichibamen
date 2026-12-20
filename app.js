@@ -4,11 +4,17 @@
 
 // ── 当日までに入れるもの ──
 // 提出フォーム：form/フォームをつくる.gs を実行すると、実行ログにこの形で出る。url が空のあいだは「チャットのリンクから」と出す
-const FORM = {
+const FORM_GEG = {
   url: 'https://docs.google.com/forms/d/e/1FAIpQLSfFUy9edioRN8s3MYEWuO7dufkuVnNIwN6txeEgrmZyi-Welw/viewform',
   entries: {subject:'1507189448', scene:'857261217', ability:'897436927', basis:'1581174905', aias:'1567528520', slow:'136330889', prompt:'1301206705',
     aim:'356779623', role:'41774001'}   // aim・role は 2026-12-20 に足した設問（addAimRole で出た番号）
 };
+// 2027-01-08 KAMIKAWA ICT FES の授業編（kif-work.html）だけは、KIF のフォームへ送る（12/24 の一覧と混ざらないように。createKifForm で作った）
+const FORM_KIF = {
+  url: 'https://docs.google.com/forms/d/e/1FAIpQLSceQByF2IQlkIjY3EDWqZxQMyEhafISQoIdnUmsBXT2mgAWFw/viewform',
+  entries: {subject:'1285778603', scene:'1874362683', aim:'2025362652', ability:'1300999439', basis:'1820307098', aias:'1094018891', role:'1009356542', slow:'645917999', prompt:'806091341'}
+};
+const FORM = (document.body && document.body.dataset.page === 'kif-work') ? FORM_KIF : FORM_GEG;
 
 // ── 選ぶ材料 ──
 const BASIS = [
