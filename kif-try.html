@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>やってみる｜KAMIKAWA ICT FES 2027.01.08｜AIは、どこで・どう使う？</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@800&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="style.css?v=ad222556" rel="stylesheet">
+</head>
+<body data-page="kif-try">
+<div class="bar" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<div class="wrap">
+<header class="mini">
+<p class="lb"><a href="kif.html">KAMIKAWA ICT FES 基調講演 <span>2027.01.08 FRI</span></a></p>
+<p class="mini-title"><a href="kif.html">AIは、どこで・どう使う？ ── やってみる</a></p>
+</header>
+<ol class="steps" aria-label="AIAS 2〜3 の5つの使い方">
+<li><a href="#t1"><span class="no">AIAS 2</span>見通す</a></li>
+<li><a href="#t2"><span class="no">AIAS 3</span>取り組む</a></li>
+<li><a href="#t3"><span class="no">AIAS 3</span>練り上げる</a></li>
+<li><a href="#t4"><span class="no">AIAS 3</span>まとめる</a></li>
+<li><a href="#t5"><span class="no">AIAS 3</span>伝える</a></li>
+</ol>
+
+<p class="rule"><strong>約束：実在の児童生徒・保護者・先生の名前、成績、校内の未公開情報は、 AI に入れません。</strong><br>今日の材料（学級通信・アンケート・面談の場面）は、すべて架空です。</p>
+
+<section id="k1">
+<div class="head"><span class="word">TRY</span><h2>校務で、5つの使い方を試す</h2><span class="time">約10分（1つ2分）</span></div>
+<p>AIAS のレベル2「計画」とレベル3「協働」の使い方は、<a href="kif.html#fig">図3</a> では5つあります。授業で生徒に使わせる前に、<b>自分の校務で5つとも試します。</b></p>
+<p class="ask"><b>今日の5つ</b>懇談会の話題／表計算の式／学級通信／保護者アンケート／面談の練習</p>
+<ol class="do">
+<li>Gemini を開き、頼み方を<b>コピー</b>して貼ります。<small>5つは別々の仕事です。どれから始めても大丈夫です。</small></li>
+<li>返事を読んで、<b>「自分がすること」を1つ</b>します。<small>ここは AI に頼みません。</small></li>
+<li>2分たったら、途中でも次へ進みます。<small>遅れても、次の頼み方からそのまま始められます。</small></li>
+</ol>
+<div class="actions"><a class="btn blue" href="https://gemini.google.com/app" target="_blank" rel="noopener">Gemini を開く（新しいタブ）</a></div>
+</section>
+
+<section id="t1">
+<div class="head"><span class="word">AIAS 2</span><h2>見通す：候補を広げ、計画する</h2><span class="time">2分</span></div>
+<p><b>学級懇談会の話題を決める。</b>1月末の懇談会で、保護者と何を話すか。まず候補を広げます。</p>
+<div class="prompt"><div class="prompt-head" data-tag="PROMPT">Gemini に貼る頼み方<button type="button" data-copy="p-t1">コピー</button></div>
+<pre id="p-t1">私は学級担任です。1月末の学級懇談会で、保護者と話す話題を考えています。
+話題の候補を10個挙げてください。
+・小学校でも中学校でも使える話題にしてください。
+・話題の名前だけを、1行ずつ短く書いてください。
+・話す中身や、進め方の案は書かないでください。
+
+【決まっていること】
+3学期の最初の懇談会。時間は30分。保護者どうしが話す時間もとりたい。</pre></div>
+<p class="status" role="status" aria-live="polite"></p>
+<p class="ask"><b>自分がすること</b>10個から、自分の学級に合う3つに絞る。<br>選んだわけを、ひとことで言う。</p>
+</section>
+
+<section id="t2">
+<div class="head"><span class="word">AIAS 3</span><h2>取り組む：ヒントで、先に進む</h2><span class="time">2分</span></div>
+<p><b>スプレッドシートの集計で、手が止まった。</b>提出物のチェック表で、1人ずつの「○」の数を数えたい場面です。</p>
+<div class="prompt"><div class="prompt-head" data-tag="PROMPT">Gemini に貼る頼み方<button type="button" data-copy="p-t2">コピー</button></div>
+<pre id="p-t2">スプレッドシートで集計をしていて、手が止まりました。
+式の答えは書かないでください。使う関数の名前を1つと、考え方のヒントを2文までで教えてください。
+
+【やりたいこと】
+提出物のチェック表で、1人ずつ「○」がいくつあるかを数えたい。
+
+【表の形】
+1行目は見出し。A列に出席番号、B列からF列に5つの提出物。
+出した人のマスに「○」、まだの人のマスは空白。
+G列に、「○」の数を出したい。</pre></div>
+<p class="status" role="status" aria-live="polite"></p>
+<p class="ask"><b>自分がすること</b>2行目の人の式を、自分で書いてみる。<small>紙でもメモでも大丈夫です。</small></p>
+<details class="ans"><summary>答え合わせ</summary><p>例：<b>=COUNTIF(B2:F2,"○")</b><br>数が合わないときは、表の「○」と式の「○」が同じ文字かを確かめます。</p></details>
+</section>
+
+<section id="t3">
+<div class="head"><span class="word">AIAS 3</span><h2>練り上げる：別の見方で、案を見直す</h2><span class="time">2分</span></div>
+<p><b>学級通信の下書きを見直す。</b>読む人の目で、伝わりにくい所を挙げてもらいます。</p>
+<div class="prompt"><div class="prompt-head" data-tag="PROMPT">Gemini に貼る頼み方<button type="button" data-copy="p-t3">コピー</button></div>
+<pre id="p-t3">次の学級通信の下書きを、保護者が読む立場で見てください。
+分かりにくい所・伝わりにくい所を、弱点として3つ挙げてください。
+直し方や、書き直した文は書かないでください。
+
+【下書き】
+学級通信 第12号
+いよいよ冬休みが明けて3学期がスタートしました。3学期はまとめの学期であり、1年間の総まとめとして、また次の学年へのステップとして大切な時期であるので、一人ひとりが目標を持って生活してほしいと考えています。来週から朝読書の時間を使って、各自の目標をワークシートに書いてもらう予定なので、ご家庭でもぜひ話題にしてください。また、提出物の期限が守れていない人が多いので気をつけてください。なお、1月末に予定されている行事についての詳細は後日お知らせします。</pre></div>
+<p class="status" role="status" aria-live="polite"></p>
+<p class="ask"><b>自分がすること</b>3つの弱点から、採るもの・捨てるものを決める。<br>直すのは自分。</p>
+</section>
+
+<section id="t4">
+<div class="head"><span class="word">AIAS 3</span><h2>まとめる：一部を任せ、確かめて使う</h2><span class="time">2分</span></div>
+<p><b>保護者アンケートの自由記述をまとめる。</b>学習発表会のあとに、10件の意見が届きました。分けて数えるところだけ任せます。</p>
+<div class="prompt"><div class="prompt-head" data-tag="PROMPT">Gemini に貼る頼み方<button type="button" data-copy="p-t4">コピー</button></div>
+<pre id="p-t4">学習発表会のあとの保護者アンケートで、自由記述が10件届きました。
+似た意見ごとに分けて、表に整えてください。
+・列は「まとまりの名前・件数・意見の番号」の3つにしてください。
+・1つの意見は、1つのまとまりにだけ入れてください。
+・感想や、改善の案は書かないでください。
+
+【自由記述】
+1番：子どもの発表がよく見えて、よかったです。
+2番：駐車場が足りず、しばらく待ちました。
+3番：開始時刻のお知らせが直前で、仕事の調整が難しかったです。
+4番：子どもたちの声が大きく、感動しました。
+5番：駐車場が混んでいました。
+6番：後ろの席からは、舞台が見えにくかったです。
+7番：案内がもう少し早いと助かります。
+8番：駐車場の出口で、子どもと車がぶつかりそうになっていました。
+9番：一人ひとりに出番があって、うれしかったです。
+10番：席が後ろで、あまり見えませんでした。</pre></div>
+<p class="status" role="status" aria-live="polite"></p>
+<p class="ask"><b>自分がすること</b>件数を足して10になるか、元の意見と見比べる。<br>では、最初に対応するのはどれ？</p>
+<details class="ans"><summary>答え合わせ</summary><p>分け方の例：よかった3件（1・4・9）、駐車場3件（2・5・8）、お知らせの時期2件（3・7）、見えにくい2件（6・10）。<br><b>「駐車場 3件」の中に、8番の「ぶつかりそうになった」が入っています。</b>件数だけを見ると、この1件に気づけません。<br>分けて数えるのは AI、確かめて決めるのは人です。</p></details>
+</section>
+
+<section id="t5">
+<div class="head"><span class="word">AIAS 3</span><h2>伝える：相手とやり取りし、練習する</h2><span class="time">2分</span></div>
+<p><b>三者面談・教育相談の練習をする。</b>保護者の役を頼み、質問に答えてみます。</p>
+<div class="prompt"><div class="prompt-head" data-tag="PROMPT">Gemini に貼る頼み方<button type="button" data-copy="p-t5">コピー</button></div>
+<pre id="p-t5">面談の練習の相手になってください。
+あなたは、子ども（Aさん）の保護者です。私は学級担任です。Aさんは架空の子どもです。
+面談で、保護者として気になることを質問してください。
+・質問は1つずつしてください。私が答えたら、次の質問をしてください。
+・質問は全部で3つです。私の代わりに答えないでください。
+・3つ終わったら、私の答えで分かりにくかった所を1つだけ教えてください。
+
+【Aさんの様子（架空）】
+学校では係の仕事をていねいにする。提出物は遅れることがある。
+家ではスマートフォンを見る時間が長く、保護者は心配している。
+
+では、1つ目の質問からお願いします。</pre></div>
+<p class="status" role="status" aria-live="polite"></p>
+<p class="ask"><b>自分がすること</b>1つ目の質問に、担任として答える。<br>会場では、1問できれば十分です。</p>
+</section>
+
+<section id="k2">
+<div class="head"><span class="word">CLASS</span><h2>同じ使い方を、授業に置きかえると</h2></div>
+<table class="swap">
+<thead><tr><th>使い方</th><th>いま、校務で</th><th>授業なら（例）</th></tr></thead>
+<tbody>
+<tr><th>見通す<small>AIAS 2</small></th><td>懇談会の話題を10個出させ、3つに絞る</td><td>探究のテーマを10案出させ、自分で3つに絞る</td></tr>
+<tr><th>取り組む<small>AIAS 3</small></th><td>集計で使う関数のヒントだけ聞き、式は自分で書く</td><td>解き方に詰まったら、次の一歩だけ聞く</td></tr>
+<tr><th>練り上げる<small>AIAS 3</small></th><td>学級通信の弱点を挙げさせ、採るか決める</td><td>自分の案の弱点を挙げさせ、直すか決める</td></tr>
+<tr><th>まとめる<small>AIAS 3</small></th><td>アンケートを分けて数えさせ、元と見比べる</td><td>実験の記録を表に整えさせ、元の記録と照らす</td></tr>
+<tr><th>伝える<small>AIAS 3</small></th><td>面談で、保護者の質問に答える練習</td><td>英語の会話の相手／発表への質問役</td></tr>
+</tbody>
+</table>
+<p class="note">授業の例は <a href="kif.html#fig">図3</a> から。 AIAS は、もとは評価の課題のための物差しです。校務への当てはめは、この講座の読みかえで、原典にはありません。</p>
+</section>
+
+<section id="k3">
+<div class="head"><span class="word">TAKE HOME</span><h2>持ち帰り：自分の校務で、1つ</h2></div>
+<ol class="do">
+<li>自分の仕事を1つ決めます。<small>例：学級通信／テストづくり／面談の準備／行事の実施案</small></li>
+<li>5つから、使い方を1つ選びます。</li>
+<li>頼み方の【　】の中を自分のものに替えて、明日1回だけ試します。<small>名前は入れません。「Aさん」のように置きかえます。</small></li>
+</ol>
+</section>
+
+<section id="k4">
+<div class="head"><span class="word">NEXT</span><h2>授業編：その型を、生徒の学びへ</h2></div>
+<p>同じ使い方を、授業の1場面に入れます。次のページで、選ぶだけで頼み方が組み上がります（12月24日の GEG Asahikawa 学習会で作った手順です）。<br>最後の「04 送る」は、今日の会のフォームです。送ったものは、会場の画面で一緒に見ます。</p>
+<div class="actions"><a class="btn" href="kif-work.html">1場面をつくる（見本〜04 送る）</a></div>
+</section>
+
+<div class="pager"><a class="prev" href="kif.html">← トップ</a><a class="next" href="kif-work.html">授業編：1場面をつくる →</a></div>
+<div class="navfoot"><span class="lb">ほかのページ</span>
+<nav class="kif" aria-label="ページの一覧"><ol>
+<li><a href="kif.html#flow"><span class="word">TIME</span>今日の流れ</a></li>
+<li><a href="kif.html#fig"><span class="word">FIGURE</span>今日の図</a></li>
+<li><a href="kif-try.html#k1" aria-current="page"><span class="word">TRY</span>校務で試す</a></li>
+<li><a href="kif-work.html"><span class="word">NEXT</span>授業編</a></li>
+<li><a href="kif.html#refs"><span class="word">REF</span>参考</a></li>
+</ol></nav>
+</div>
+
+<footer>
+<p>講師：勝瀬 駿太（GEG Asahikawa）。作成 2026年12月20日。頼み方の下書き・場面はすべて架空です。</p>
+
+</footer>
+</div>
+<script src="app.js?v=84d0c99d"></script>
+</body>
+</html>

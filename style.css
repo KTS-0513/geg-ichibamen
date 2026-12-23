@@ -58,7 +58,7 @@ section>.head{grid-column:1/-1;display:grid;grid-template-columns:calc(100%/6) 2
 #ex,nav li:nth-child(4){--c:var(--ink)}#aim{--c:var(--red)}#fig{--c:var(--blue)}
 #s1,nav li:nth-child(5){--c:var(--blue)}#s2,nav li:nth-child(6){--c:var(--red)}#s3,nav li:nth-child(7){--c:var(--yellow-d)}#s4,nav li:nth-child(8){--c:var(--green)}
 #hand,nav li:nth-child(9){--c:var(--blue)}
-#k1{--c:var(--blue)}#k2{--c:var(--red)}#k3{--c:var(--green)}#k4{--c:var(--ink)} /* KIF 2027-01-08 の体験ページ */
+#k1{--c:var(--ink)}#t1{--c:var(--blue)}#t2{--c:var(--red)}#t3{--c:var(--yellow-d)}#t4{--c:var(--green)}#t5{--c:var(--blue)}#k2{--c:var(--red)}#k3{--c:var(--green)}#k4{--c:var(--ink)} /* KIF 2027-01-08 のやってみる（kif-try） */
 .note{font-size:14px;color:var(--muted);margin-top:12px}
 table{border-collapse:collapse;width:100%;font-size:15px;margin-top:6px;border-top:1px solid var(--ink)}
 th,td{border-bottom:1px solid var(--line);padding:12px 8px 12px 0;text-align:left;vertical-align:top}
@@ -158,3 +158,21 @@ section>*{grid-column:2}section>.head{grid-column:1/-1}.head>*,.head h2,.head .t
 .steps{position:sticky;top:0;z-index:5;background:var(--paper)}
 body[data-page="work"] section,body[data-page="kif-work"] section{scroll-margin-top:72px}
 .prompt-head button{flex:none;white-space:nowrap}
+/* KIF 2027-01-08 のトップ（2026-12-20 本人「12/24 のものを参考に直して」）：目次の色・この1年・準備中の図 */
+nav.kif li:nth-child(1){--c:var(--blue)}nav.kif li:nth-child(2){--c:var(--red)}nav.kif li:nth-child(3){--c:var(--blue)}nav.kif li:nth-child(4){--c:var(--ink)}nav.kif li:nth-child(5){--c:var(--green)}
+#year{--c:var(--green)}#year .aim li:nth-child(1){--c:var(--blue)}#year .aim li:nth-child(2){--c:var(--red)}#year .aim li:nth-child(3){--c:var(--yellow-d)}
+.figs .wait{background:var(--white);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink)}
+.figs .wait b{display:flex;align-items:center;justify-content:center;aspect-ratio:1440/2036;font-family:var(--lab);font-weight:800;font-size:13px;letter-spacing:.16em;color:var(--faint);background:repeating-linear-gradient(135deg,var(--paper) 0 10px,var(--white) 10px 20px)}
+.figs .wait span{display:block;padding:10px 12px;font-size:14px;border-top:1px solid var(--line)}
+@media(max-width:760px){.figs .wait b{aspect-ratio:3/1}}
+nav.kif .word{white-space:nowrap}
+/* やってみる（2026-12-21 本人「AIAS のレベル2〜3の使い方をすべて、校務に当てはめたお試し」）：5つの帯・校務と授業の表 */
+nav.kif ol{grid-template-columns:repeat(5,1fr)}
+body[data-page="kif-try"] .steps{grid-template-columns:repeat(5,1fr)}
+body[data-page="kif-try"] .steps li:nth-child(5){--c:var(--blue)}
+body[data-page="kif-try"] section{scroll-margin-top:72px}
+.swap thead th{font-size:13px;color:var(--muted);width:auto}.swap tbody td{width:42%}.swap th small{display:block;font-family:var(--lab);font-weight:800;font-size:11px;letter-spacing:.08em;color:var(--muted)}
+.ans{border-bottom:1px solid var(--line)}.ans summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:700;color:var(--blue-d)}.ans summary::before{content:"＋";margin-right:8px}.ans[open] summary::before{content:"−"}.ans p{padding:0 0 16px}
+@media(max-width:760px){nav.kif ol{grid-template-columns:repeat(2,1fr)}body[data-page="kif-try"] .steps a{padding:8px 4px;font-size:11.5px;white-space:nowrap}.swap{font-size:14px}.swap th{padding-right:10px;white-space:nowrap}}
+body[data-page="kif-try"] .steps .no{font-family:var(--lab);font-weight:800;font-size:11px;letter-spacing:.08em;white-space:nowrap}
+body[data-page="kif-try"] pre{max-height:none}body[data-page="kif-try"] .ask small{display:block;font-weight:500;font-size:14px;color:var(--muted)}
