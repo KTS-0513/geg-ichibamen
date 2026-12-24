@@ -80,10 +80,12 @@
 
 <section id="s2">
 <div class="head"><span class="no">02</span><h2>Gemini でつくる</h2><span class="time">5分</span></div>
+<div class="q" id="len-box"><p class="label">生徒用プロンプトの長さ <small>選ぶと、下の頼み方が変わります。あとから変えて、両方つくっても大丈夫です</small></p>
+<div class="chips" data-key="len" role="group" aria-label="生徒用プロンプトの長さ"></div></div>
 <ol class="do">
 <li>下の頼み方を<b>コピー</b>して、 Gemini に貼って送ります。<small>01 で選んだものが、もう入っています。</small></li>
-<li>出てきた「生徒が使うプロンプト」を読み、気になるところを<b>一言で返して</b>直します。<small>例：「もっと短く」「答えを言わないように」「中1の言葉で」</small></li>
-<li>できたプロンプトを、下の欄に貼ります。<small>Gemini の答えの、<b>枠で囲まれた「生徒用プロンプト」だけ</b>を貼ります。04 で、フォームにもそのまま入ります。間に合わなければ空のままで大丈夫です。</small></li>
+<li>出てきた「生徒が使うプロンプト」を読み、気になるところを<b>一言で返して</b>直します。<small>例：「もっと短く」「授業のねらいも入れて」「答えを言わないように」「中1の言葉で」</small></li>
+<li>できたプロンプトを、下の欄に貼ります。<small>Gemini の答えの、<b>枠で囲まれた「生徒用プロンプト」だけ</b>を貼ります。間に合わなければ空のままで大丈夫です。</small></li>
 </ol>
 <p class="missing" id="missing" role="status" aria-live="polite"></p>
 <div class="prompt"><div class="prompt-head" data-tag="PROMPT">Gemini に貼る頼み方<button type="button" data-copy="p-build">コピー</button></div>
@@ -106,10 +108,10 @@
 <section id="s4">
 <div class="head"><span class="no">04</span><h2>送る</h2><span class="time">2分</span></div>
 <ol class="do">
-<li>緑のボタンで<b>フォームを開きます</b>。<small>選んだもの・書いたもの・02 で貼ったプロンプトが、もう入っています。</small></li>
+<li>緑のボタンで<b>フォームを開きます</b>。<small>選んだもの・書いたものが、もう入っています。プロンプトが長くて入らないときは、下の「コピー」を押して、フォームの最後の欄に貼ります。</small></li>
 <li>中身を見て、<b>送信</b>を押します。<small>「みんなの1場面」の一覧に並びます。お名前は聞きません。</small></li>
 </ol>
-<div class="prompt"><div class="prompt-head" data-tag="PROMPT">生徒が使うプロンプト（フォームに入ります）<button type="button" data-copy="p-sp">コピー</button></div>
+<div class="prompt"><div class="prompt-head" data-tag="PROMPT">生徒が使うプロンプト<button type="button" data-copy="p-sp">コピー</button></div>
 <pre id="p-sp"></pre></div>
 <p class="status" role="status" aria-live="polite"></p>
 <div class="prompt"><div class="prompt-head plain" data-tag="CARD">フォームに入るもの</div>
@@ -135,6 +137,6 @@
 <p>12月24日の GEG Asahikawa 学習会で作った手順を、この会のために使っています。</p><p>入力した内容は、このタブの中だけに残ります（ページを移っても消えません。タブを閉じると消えます）。どこにも送りません。「フォームを開く」を押すと、その内容が Google フォームの欄に入ります。送信を押すまで、提出されません。</p>
 </footer>
 </div>
-<script src="app.js?v=84d0c99d"></script>
+<script src="app.js?v=1902cad7"></script>
 </body>
 </html>

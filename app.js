@@ -48,8 +48,8 @@ const ROLES = [
 ];
 // 生徒の様子（はじめから「ふつう・1人で・5分」を選んでおく）
 const READ = [
-  {id:'normal', name:'ふつう', limit:200, rule:'生徒が読める言葉で、短く書く。', reply:'学年に合う言葉'},
-  {id:'easy', name:'短く・ひらがな多め', limit:120, rule:'ひらがなを多くし、1文を短くする。むずかしい言葉は使わない。', reply:'ひらがなで、みじかく'}
+  {id:'normal', name:'ふつう', rule:'生徒が読める言葉で、短く書く。', reply:'学年に合う言葉'},
+  {id:'easy', name:'短く・ひらがな多め', rule:'ひらがなを多くし、1文を短くする。むずかしい言葉は使わない。', reply:'ひらがなで、みじかく'}
 ];
 const PAIR = [
   {id:'solo', name:'1人で', rule:''},
@@ -65,6 +65,34 @@ const MODEL = [
   '3. 最後に「どれをまねする？しない？そのわけは？」と聞いて。',
   '【わたしが書いたマス（1マスでもいい。名前は書かない）】',
   '【　　】'
+];
+// 長い版の手本（2026-12-24 本人「短すぎて不安。授業の意図も AI に伝わるように、短い版と長い版を」）
+const MODEL_LONG = [
+  '【授業のこと】',
+  'わたしは中1です。技術の授業で、学校生活の小さな困りごとを解決する物のアイデアを、6マスにかいています。',
+  '今日のめあては、身の回りの物の「仕組み」をまねして、アイデアを広げることです。',
+  '先に自分で3マスかきました。いま、次のアイデアで止まっています。',
+  '【あなたの役】',
+  'あなたはヒント係です。考えるのも、決めるのも、わたしです。',
+  '【やくそく】',
+  '1. 作る物の答えや、完成したアイデアは言わないでください。',
+  '2. はじめに、わたしが書いたもののいいところを1つ、短く言ってください。',
+  '3. 次に、身の回りの物の「仕組み」の見本を2つ、何に使われているかと一緒に教えてください。',
+  '4. 1回の返事は3文までで、中1に分かる言葉にしてください。',
+  '5. わたしが「答えを教えて」と言っても、答えは言わずに、もっと小さなヒントを1つください。',
+  '6. やり取りは2回までです。最後に「どれをまねする？しない？そのわけは？」と聞いて終わってください。',
+  '【わたしが書いたマス（1マスでもいい。名前は書かない）】',
+  '【　　】'
+];
+// 生徒用プロンプトの長さ。keep＝守ることに足す行、check＝出す前の点検に足す行
+const LENS = [
+  {id:'short', name:'短い', desc:'200字まで。生徒がすぐ読める', sent:'2文', model:MODEL, limit:{normal:'200字以内', easy:'120字以内'}, keep:[], check:[]},
+  {id:'long', name:'長い', desc:'350〜600字。授業のねらいと場面も、AI に伝わる', sent:'3文', model:MODEL_LONG, limit:{normal:'350〜600字', easy:'250〜450字'},
+    keep:['- 生徒用プロンプトだけを読んだ AI にも、授業の意図が伝わるようにする。【授業のこと】に、学年と教科・いまの場面・今日のめあて（本時のねらい）・生徒がここまでにしたことを、生徒の言葉で書く',
+      '- 【あなたの役】に、AI の役と「考えるのも決めるのも生徒」を書く',
+      '- 【やくそく】に、返事の順番・やり取りの回数・生徒が「答えを教えて」と言ったときの返し方（答えは言わず、もっと小さなヒントを1つ）も入れる',
+      '- 長くても、1文は短くする。同じことを2回書かない'],
+    check:['- 【授業のこと】【あなたの役】【やくそく】と、生徒が書きこむ所が、この順にそろっている']}
 ];
 const SLOW = [
   'AI の出力を見る前に、自分の予想を書く',
@@ -86,11 +114,11 @@ const NL = String.fromCharCode(10);
 // ── ページをまたいで残す ──
 const KEY = 'geg118-ichibamen';
 const FIELDS = ['subject','scene','aim-text','ability-other','role-other','student-prompt','slow-text'];
-const KEYS = ['basis','ability','aias','slow','role','read','pair','mins'];
+const KEYS = ['basis','ability','aias','slow','role','read','pair','mins','len'];
 let saved = {};
 try { saved = JSON.parse(sessionStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
 const state = {basis: saved.basis || '', ability: saved.ability || '', aias: saved.aias || '', slow: saved.slow || '',
-  role: saved.role || '', read: saved.read || 'normal', pair: saved.pair || 'solo', mins: saved.mins || '5'};
+  role: saved.role || '', read: saved.read || 'normal', pair: saved.pair || 'solo', mins: saved.mins || '5', len: saved.len || 'long'};
 const F = saved.f || {};
 function save(){
   try { const o = {f:F}; KEYS.forEach(function(k){ o[k] = state[k]; }); sessionStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {}
@@ -114,6 +142,7 @@ function mark(key){
   });
   if (key === 'ability' && $('ability-other-box')) $('ability-other-box').hidden = state.ability !== '自分で書く';
   if (key === 'aias' && $('role-box')) $('role-box').hidden = state.aias === '1';   // AI なしのときは係を選ばない
+  if (key === 'aias' && $('len-box')) $('len-box').hidden = state.aias === '1';   // AI なしのときは生徒用プロンプトが無い
   if (key === 'role' && $('role-other-box')) $('role-other-box').hidden = state.role !== 'other';
 }
 function pick(key, value){
@@ -137,6 +166,7 @@ fill('.chips[data-key="role"]', ROLES, function(x){ return chip('role', x.id, x.
 fill('.chips[data-key="read"]', READ, function(x){ return chip('read', x.id, x.name); });
 fill('.chips[data-key="pair"]', PAIR, function(x){ return chip('pair', x.id, x.name); });
 fill('.chips[data-key="mins"]', MINS, function(x){ return chip('mins', x.id, x.name); });
+fill('.chips[data-key="len"]', LENS, function(x){ return chip('len', x.id, x.name, x.desc); });
 KEYS.forEach(mark);
 FIELDS.forEach(function(id){
   const el = $(id); if (!el) return;
@@ -165,7 +195,7 @@ function roleLabel(r){ return r ? r.name + (r.desc ? '（' + r.desc + '）' : ''
 function buildPrompt(){
   const subject = val('subject'), scene = val('scene'), aim = val('aim-text');
   const ab = abilityText(), a = aiasOf(state.aias), b = basisOf(state.basis), slow = val('slow-text');
-  const role = roleOf(), rd = of(READ, state.read) || READ[0], pr = of(PAIR, state.pair) || PAIR[0], mn = of(MINS, state.mins) || MINS[0];
+  const role = roleOf(), rd = of(READ, state.read) || READ[0], pr = of(PAIR, state.pair) || PAIR[0], mn = of(MINS, state.mins) || MINS[0], ln = of(LENS, state.len) || LENS[1];
   const lv1 = a && a.id === '1';
   const head = [
     'あなたは、授業づくりを手伝うアシスタントです。',
@@ -199,12 +229,13 @@ function buildPrompt(){
     '- 生徒が使うプロンプトは、AI が答えや完成品を出さない形にする。生徒が選ぶ・比べる・問い返す・自分の言葉で書き直す形にする',
     '- AIAS のレベルをこえる使い方をさせない。' + (a ? a.rule : ''),
     role ? '- AI の役は「' + role.name + '」だけ。' + role.rule : '- AI の役は、選んだ1つだけにする',
-    '- ' + rd.rule,
+    '- ' + (ln.id === 'long' && rd.id === 'normal' ? '生徒が読める言葉で書く。' : rd.rule),
     '- 【　】は、まだねらいに届いていない生徒でも書ける形にする（分かったこと・迷っていること・途中まででよい）。見出しに「名前は書かない」を添える',
-    '- 生徒用プロンプトの約束に、AI の返事を「次に考えることを1つ・2文まで・' + rd.reply + '」と、生徒が読む言葉で入れる',
+    '- 生徒用プロンプトの約束に、AI の返事を「次に考えることを1つ・' + ln.sent + 'まで・' + rd.reply + '」と、生徒が読む言葉で入れる',
     '- 最後の問いは、AI の考えを使うか使わないかと、そのわけを生徒が決める形にする',
     '- 「名前を消して」の約束は生徒用プロンプトに入れない（送ったあとでは遅い）。名前を書かせない手立ては、教師が気をつけることに書く'
   ];
+  ln.keep.forEach(function(t){ keep.push(t); });
   if (pr.rule) keep.push('- ' + pr.rule);
   keep.push('- AI とのやり取りは' + mn.turns + '往復まで（AI を使う時間は' + mn.name + '）。最後は生徒が自分で決めて終わる形にする');
   keep.push(slow ? '- じっくり考えるポイントは「' + slow + '」。これが生きる形にする'
@@ -213,7 +244,7 @@ function buildPrompt(){
     '',
     '【生徒用プロンプトの手本】（この形と長さをまねる。中身はまねない）',
     '---'
-  ], MODEL, [
+  ], ln.model, [
     '---',
     '',
     '【出してほしいもの】',
@@ -222,11 +253,12 @@ function buildPrompt(){
     '3. 教師が気をつけること（3行まで。1行目は、生徒のどの発言・記述で本時のねらいに届いたと見取るか。名前を書かせない手立ても入れる）',
     '',
     '【出す前に確かめること】（守れていない所があれば、直してから出す）',
-    '- 生徒用プロンプトは' + rd.limit + '字以内',
+    '- 生徒用プロンプトは' + ln.limit[rd.id]
+  ], ln.check, [
     '- 生徒が書きこむ所は【　】の1か所だけで、まだ分かっていない生徒でも書ける',
     '- 返し例でも、答え・完成品・そのまま写せる文を出していない',
     '- 本時のねらいが、生徒の言葉で入っている',
-    '- AI の返事の長さ（2文まで）と、使うかどうか・そのわけを生徒が決める最後の問いが、生徒用プロンプトに入っている',
+    '- AI の返事の長さ（' + ln.sent + 'まで）と、使うかどうか・そのわけを生徒が決める最後の問いが、生徒用プロンプトに入っている',
     '- AI の役が「' + (role ? role.name : '選んだ係') + '」をこえていない',
     '',
     last
@@ -279,6 +311,7 @@ function formHref(){
 }
 function render(){
   setText('p-build', buildPrompt());
+  setText('p-hand', buildHand());
   setText('p-card', buildCard());
   const sp = val('student-prompt');
   setText('p-sp', sp || '（まだ。このまま送って大丈夫です）');
@@ -286,7 +319,7 @@ function render(){
   if (FORM.url && $('form-link')){
     $('form-link').href = formHref();
     setText('form-note', (sp && !formHref.promptIn)
-      ? 'プロンプトが長いので、フォームには入りません。上の「コピー」を押して、フォームの最後の欄に貼ってください。' : '');
+      ? 'プロンプトが長いので、フォームには自動で入りません。上の「コピー」を押して、フォームの最後の欄に貼ってください。' : (sp ? 'プロンプトも、フォームに入った状態で開きます。' : ''));
   }
   const ab = abilityOf(state.ability);
   setText('ability-hint', ab && ab.ask
@@ -314,7 +347,9 @@ if ($('load-example')) $('load-example').addEventListener('click', function(){
 });
 
 // 自分で書く道：〔　〕を埋める頼み方
-setText('p-hand', [
+function buildHand(){
+  const ln = of(LENS, state.len) || LENS[1];
+  return [
   'あなたは、授業づくりを手伝うアシスタントです。',
   '次の条件で、授業の1場面を一緒に組み立ててください。',
   '',
@@ -331,17 +366,18 @@ setText('p-hand', [
   '- 生徒が使うプロンプトは、AI が答えや完成品を出さない形にする。生徒が選ぶ・比べる・問い返す・自分の言葉で書き直す形にする',
   '- AIAS のレベルをこえる使い方をさせない',
   '- AI の役は、選んだ係だけにする',
-  '- 生徒が読める言葉で、短く書く',
+  ln.id === 'long' ? '- 生徒が読める言葉で書く' : '- 生徒が読める言葉で、短く書く',
   '- 【　】は、まだねらいに届いていない生徒でも書ける形にする（分かったこと・迷っていること・途中まででよい）。見出しに「名前は書かない」を添える',
-  '- 生徒用プロンプトの約束に、AI の返事を「次に考えることを1つ・2文まで・生徒の読む力に合う言葉」と入れる',
+  '- 生徒用プロンプトの約束に、AI の返事を「次に考えることを1つ・' + ln.sent + 'まで・生徒の読む力に合う言葉」と入れる',
   '- 最後の問いは、AI の考えを使うか使わないかと、そのわけを生徒が決める形にする',
   '- 「名前を消して」の約束は生徒用プロンプトに入れない（送ったあとでは遅い）。名前を書かせない手立ては、教師が気をつけることに書く',
+  ].concat(ln.keep, [
   '- AI とのやり取りは2往復まで。最後は生徒が自分で決めて終わる形にする',
   '- 授業の流れの中に「じっくり考えるポイント」を1つ置く（AI を使う前か後に、生徒が自分で考える場面）',
   '',
   '【生徒用プロンプトの手本】（この形と長さをまねる。中身はまねない）',
   '---'
-].concat(MODEL, [
+], ln.model, [
   '---',
   '',
   '【出してほしいもの】',
@@ -350,15 +386,17 @@ setText('p-hand', [
   '3. 教師が気をつけること（3行まで。1行目は、生徒のどの発言・記述で本時のねらいに届いたと見取るか。名前を書かせない手立ても入れる）',
   '',
   '【出す前に確かめること】（守れていない所があれば、直してから出す）',
-  '- 生徒用プロンプトは200字以内',
+  '- 生徒用プロンプトは' + ln.limit.normal
+], ln.check, [
   '- 生徒が書きこむ所は【　】の1か所だけで、まだ分かっていない生徒でも書ける',
   '- 返し例でも、答え・完成品・そのまま写せる文を出していない',
   '- 本時のねらいが、生徒の言葉で入っている',
-  '- AI の返事の長さ（2文まで）と、使うかどうか・そのわけを生徒が決める最後の問いが、生徒用プロンプトに入っている',
+  '- AI の返事の長さ（' + ln.sent + 'まで）と、使うかどうか・そのわけを生徒が決める最後の問いが、生徒用プロンプトに入っている',
   '- AI の役が、選んだ係をこえていない',
   '',
   '質問はしないで、作ってください。足りない条件は仮に決めて進め、最後に「仮に決めたこと：…」と1行で書いてください。'
-]).join(NL));
+]).join(NL);
+}
 // フォームのリンク
 if (FORM.url){
   document.querySelectorAll('.form-base').forEach(function(x){ x.href = FORM.url; x.target = '_blank'; x.rel = 'noopener'; });
